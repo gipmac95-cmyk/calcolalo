@@ -70,7 +70,8 @@ const MAP=[[/\b(car|cars|auto|vehicle|fiat|panda|golf|volkswagen|bmw|audi|toyota
  [/\b(game|games|video ?games?|ps[1-5]|playstation|xbox|nintendo|switch|game ?boy|wii|sega)\b/,'video-game-value','What is my video game worth'],
  [/bollo|car tax/,'car-tax-bollo','Italian car tax (bollo)'],[/ownership|transfer/,'car-ownership-transfer-cost','Car ownership transfer cost'],[/salary|payslip|\bral\b|net pay/,'net-salary-italy','Italian net salary'],
  [/mortgage/,'mortgage-calculator','Mortgage calculator'],[/\bloan\b/,'loan-calculator','Loan calculator'],[/\btfr\b|severance/,'tfr-severance-pay','TFR severance pay'],[/\bvat\b|\biva\b/,'italian-vat-calculator','Italian VAT calculator'],
- [/trip|petrol|fuel|toll/,'road-trip-fuel-cost','Road trip fuel cost'],[/percent|discount/,'percentage-calculator','Percentages and discounts'],[/split|expenses|bill/,'split-expenses','Split expenses']];
+ [/trip|petrol|fuel|toll/,'road-trip-fuel-cost','Road trip fuel cost'],[/percent|discount/,'percentage-calculator','Percentages and discounts'],[/split|expenses|bill/,'split-expenses','Split expenses'],
+ [/appliance|washing machine|fridge|dishwasher|dryer|air condition|heater|oven/,'appliance-energy-cost','Appliance energy cost']];
 const DEP={tech:[0.85,0.65,0.45,0.25],moda:[0.6,0.45,0.35,0.25],casa:[0.75,0.6,0.45,0.3],lusso:[0.9,0.8,0.7,0.6]},AIDX={0:0,1:1,3:2,6:3};
 function lk(L){return L.map(([u,t,s])=>`<a href="${u}" target="_blank" rel="noopener nofollow" style="border:1px solid var(--line)"><span>${t}<small>${esc(s)}</small></span><span class="arr">↗</span></a>`).join('')}
 function search(q){

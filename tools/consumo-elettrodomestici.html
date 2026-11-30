@@ -1,0 +1,94 @@
+<!--
+title: Consumo elettrodomestici: quanto costa all'anno lavatrice, frigo, forno e condizionatore
+h1: Consumo degli elettrodomestici
+desc: Calcola quanto consuma e quanto costa in bolletta ogni elettrodomestico (lavatrice, frigorifero, forno, condizionatore, stufetta, asciugatrice) all'ora, al mese e all'anno, con il prezzo della luce aggiornato.
+card: Quanto costa in bolletta ogni elettrodomestico.
+icon: 🔌
+cat: Casa
+updated: 2026-11-30
+order: 22
+new: si
+-->
+<div class="layout">
+  <div class="panel">
+    <div class="seg" id="ce_mode"><button class="on" data-m="w" type="button">Potenza e ore di uso</button><button data-m="lab" type="button">Etichetta energetica</button></div>
+    <div id="ce_w">
+      <div class="field"><label for="ce_app">Elettrodomestico</label><div class="inp"><select id="ce_app"></select></div></div>
+      <div class="field"><label for="ce_pot">Potenza media assorbita <span class="hint">(in watt)</span></label><div class="inp"><input id="ce_pot" type="number" inputmode="numeric" value="400" min="0" step="10"><span class="suf">W</span></div></div>
+      <div class="row2">
+        <div class="field"><label for="ce_ore">Ore di uso al giorno</label><div class="inp"><input id="ce_ore" type="number" inputmode="decimal" value="2" min="0" max="24" step="0.25"><span class="suf">ore</span></div></div>
+        <div class="field"><label for="ce_gg">Giorni di uso all'anno</label><div class="inp"><input id="ce_gg" type="number" inputmode="numeric" value="200" min="0" max="366" step="1"><span class="suf">giorni</span></div></div>
+      </div>
+    </div>
+    <div id="ce_lab" style="display:none">
+      <div class="row2">
+        <div class="field"><label for="ce_lkwh">Consumo sull'etichetta</label><div class="inp"><input id="ce_lkwh" type="number" inputmode="decimal" value="55" min="0" step="1"><span class="suf">kWh</span></div></div>
+        <div class="field"><label for="ce_lu">Riferito a</label><div class="inp"><select id="ce_lu"><option value="100" selected>100 cicli (lavatrice, lavastoviglie)</option><option value="anno">1 anno (frigorifero, congelatore)</option></select></div></div>
+      </div>
+      <div class="field" id="ce_cicf"><label for="ce_cic">Cicli all'anno</label><div class="inp"><input id="ce_cic" type="number" inputmode="numeric" value="200" min="0" step="10"><span class="suf">cicli</span></div></div>
+    </div>
+    <div class="field"><label for="ce_prezzo">Prezzo medio della luce <span class="hint">(tasse incluse)</span></label><div class="inp"><input id="ce_prezzo" type="number" inputmode="decimal" value="0.4343" min="0" step="0.001"><span class="suf">€/kWh</span></div></div>
+    <p class="note">Il prezzo iniziale è quello di riferimento ARERA per il cliente tipo in tutela, ottobre–dicembre 2026. Potenze e ore degli elettrodomestici sono valori medi indicativi: per il tuo modello guarda la targhetta, il libretto o l'etichetta energetica.</p>
+  </div>
+  <div class="panel result">
+    <div class="lbl">Costo annuo in bolletta</div>
+    <div class="big" id="ce_anno">–</div>
+    <div class="range" id="ce_mese">–</div>
+    <div class="lines">
+      <div class="ln"><span>Consumo annuo</span><b id="ce_k">–</b></div>
+      <div class="ln"><span id="ce_unitl">Costo per ora di uso</span><b id="ce_ora">–</b></div>
+      <div class="ln"><span>Costo per giorno di uso</span><b id="ce_g">–</b></div>
+      <div class="ln"><span>Risparmio con un modello che consuma il 30% in meno</span><b id="ce_r30">–</b></div>
+    </div>
+    <div style="margin-top:16px;font-weight:600">Approfondisci</div>
+    <div class="links" id="ce_links"></div>
+  </div>
+</div>
+<div class="panel" style="margin-top:20px;overflow-x:auto">
+  <h2>Quanto costano gli elettrodomestici più comuni</h2>
+  <p class="note" id="ce_tabn">–</p>
+  <table class="amort"><thead><tr><th>Elettrodomestico</th><th>Uso tipico</th><th>kWh all'anno</th><th>Costo all'anno</th></tr></thead><tbody id="ce_tab"></tbody></table>
+</div>
+<div class="ad">Spazio pubblicitario</div>
+<article class="info">
+  <h2>Come si calcola il consumo di un elettrodomestico?</h2>
+  <p>Il consumo in kWh è la potenza in watt divisa per 1.000, moltiplicata per le ore di utilizzo. Il costo si ottiene moltiplicando i kWh per il prezzo della luce. Ad esempio un condizionatore che assorbe in media 900 W, acceso 6 ore al giorno per 90 giorni, consuma 0,9 × 6 × 90 = 486 kWh: con la luce a 0,4343 €/kWh costa circa 211 € a stagione.</p>
+  <h2>Perché la potenza media è più bassa di quella sulla targhetta?</h2>
+  <p>Sulla targhetta c'è la potenza massima. Molti apparecchi non la usano sempre: il frigorifero e il condizionatore si accendono e si spengono col termostato, la lavatrice consuma molto solo mentre scalda l'acqua, il forno si ferma quando raggiunge la temperatura. Per questo il calcolatore usa una potenza media, che puoi modificare.</p>
+  <h2>Cosa indica l'etichetta energetica?</h2>
+  <p>Dal 2021 la nuova etichetta europea, con classi dalla A alla G, riporta per frigoriferi e congelatori il consumo in kWh all'anno e per lavatrici e lavastoviglie il consumo in kWh ogni 100 cicli con il programma eco. Puoi consultare i dati di ogni modello nella banca dati europea <a href="https://eprel.ec.europa.eu/" target="_blank" rel="noopener">EPREL</a>, inquadrando il codice QR sull'etichetta.</p>
+  <h2>Quali sono gli elettrodomestici che consumano di più?</h2>
+  <p>Consumano di più gli apparecchi che producono calore: stufette elettriche, scaldabagno elettrico, forno, asciugatrice tradizionale, ferro da stiro e phon. Il frigorifero ha una potenza bassa ma resta acceso tutto l'anno. Anche lo standby di TV, decoder, console e caricabatterie, sommato, può valere qualche decina di euro all'anno.</p>
+  <h2>Come si risparmia sui consumi?</h2>
+  <p>Usare lavatrice e lavastoviglie a pieno carico con i programmi eco, lavare a 30–40 °C, sbrinare il congelatore, spegnere gli apparecchi in standby con una ciabatta con interruttore e scegliere classi energetiche alte quando si cambia un elettrodomestico. Per pagare meno ogni kWh puoi confrontare le offerte sul <a href="https://www.ilportaleofferte.it/portaleOfferte/" target="_blank" rel="noopener">Portale Offerte ARERA</a>. Consigli utili sono anche sul sito dell'<a href="https://www.efficienzaenergetica.enea.it/" target="_blank" rel="noopener">ENEA</a>.</p>
+</article>
+<script>
+// [nome, potenza media W, ore al giorno, giorni all'anno, descrizione uso]
+const CE=[['Lavatrice (ciclo a 40 °C)',400,2,200,'4 lavaggi a settimana'],['Frigorifero combinato',30,24,365,'sempre acceso'],['Congelatore a pozzetto',25,24,365,'sempre acceso'],
+  ['Lavastoviglie (programma eco)',300,3,200,'4 lavaggi a settimana'],['Asciugatrice a pompa di calore',800,2,150,'3 cicli a settimana'],['Asciugatrice tradizionale',2000,1.5,150,'3 cicli a settimana'],
+  ['Forno elettrico',1200,1,100,'2 volte a settimana'],['Piano a induzione',1300,1,365,'1 ora al giorno'],['Friggitrice ad aria',1400,0.5,150,'3 volte a settimana'],
+  ['Condizionatore',900,6,90,'6 ore al giorno d\'estate'],['Stufetta elettrica',2000,3,90,'3 ore al giorno d\'inverno'],['Scaldabagno elettrico',1200,3,365,'3 ore al giorno'],
+  ['Ferro da stiro',1800,1,50,'1 ora a settimana'],['Asciugacapelli (phon)',1800,0.25,365,'15 minuti al giorno'],['Televisore LED',80,4,365,'4 ore al giorno'],
+  ['Computer fisso',150,4,250,'4 ore nei giorni feriali'],['Apparecchi in standby (TV, decoder, console)',10,24,365,'sempre collegati'],['Personalizzato',1000,1,365,'']];
+const T={ora:'Costo per ora di uso',ciclo:'Costo per ciclo',mese:a=>'circa '+a+' al mese',tab:p=>'Stima con il prezzo della luce indicato sopra ('+num(p,4)+' €/kWh) e un uso medio di una famiglia.'};
+let ceMode='w';
+$('ce_app').innerHTML=CE.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+$('ce_app').addEventListener('change',()=>{const c=CE[+$('ce_app').value];$('ce_pot').value=c[1];$('ce_ore').value=c[2];$('ce_gg').value=c[3];calcCE()});
+$('ce_mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ceMode=b.dataset.m;$('ce_mode').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  $('ce_w').style.display=ceMode==='w'?'':'none';$('ce_lab').style.display=ceMode==='lab'?'':'none';calcCE()});
+function calcCE(){
+  const p=val('ce_prezzo');let k,unit,days;
+  if(ceMode==='w'){const w=val('ce_pot')/1000,h=val('ce_ore');days=val('ce_gg');k=w*h*days;unit=w*p;$('ce_unitl').textContent=T.ora;$('ce_g').textContent=eur(w*h*p)}
+  else{const per100=$('ce_lu').value==='100';$('ce_cicf').style.display=per100?'':'none';const c=val('ce_cic');
+    k=per100?val('ce_lkwh')/100*c:val('ce_lkwh');unit=per100?val('ce_lkwh')/100*p:NaN;$('ce_unitl').textContent=T.ciclo;$('ce_g').textContent=eur(k/365*p)}
+  const a=k*p;
+  $('ce_anno').textContent=eur0(a);$('ce_mese').textContent=T.mese(eur(a/12));$('ce_k').textContent=num(k,0)+' kWh';
+  $('ce_ora').textContent=eur(unit);$('ce_ora').parentNode.style.display=isFinite(unit)?'':'none';$('ce_r30').textContent=eur0(a*0.3);
+  $('ce_tabn').textContent=T.tab(p);
+  $('ce_tab').innerHTML=CE.slice(0,-1).map(c=>{const kk=c[1]/1000*c[2]*c[3];return `<tr><td>${esc(c[0])}</td><td>${esc(c[4])}</td><td>${num(kk,0)}</td><td>${eur0(kk*p)}</td></tr>`}).join('');
+}
+$('ce_links').innerHTML=lk([['https://www.ilportaleofferte.it/portaleOfferte/','Portale Offerte ARERA','Confronta il prezzo della luce'],['https://eprel.ec.europa.eu/','EPREL','Banca dati europea delle etichette energetiche'],
+  ['https://www.efficienzaenergetica.enea.it/','ENEA','Consigli per risparmiare energia'],['/bolletta-luce/','Bolletta della luce','Stima la spesa annua di tutta la casa']]);
+$('ce_app').value='0';
+on(['ce_pot','ce_ore','ce_gg','ce_lkwh','ce_lu','ce_cic','ce_prezzo'],calcCE);calcCE();
+</script>

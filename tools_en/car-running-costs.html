@@ -5,7 +5,7 @@ desc: Work out the real cost of your car in Italy per year, per month and per ki
 card: Fuel, insurance, car tax, servicing and depreciation.
 icon: 📊
 cat: Auto
-updated: 2026-11-22
+updated: 2026-11-30
 order: 12
 new: si
 alt: costo-auto-anno
@@ -18,7 +18,7 @@ alt: costo-auto-anno
     </div>
     <div class="row2">
       <div class="field"><label for="ca_cons" id="ca_consl">Average consumption</label><div class="inp"><input id="ca_cons" type="number" inputmode="decimal" value="6.5" step="0.1" min="0"><span class="suf" id="ca_conss">L/100 km</span></div></div>
-      <div class="field"><label for="ca_prezzo" id="ca_prezzol">Fuel price</label><div class="inp"><input id="ca_prezzo" type="number" inputmode="decimal" value="1.95" step="0.01" min="0"><span class="suf" id="ca_prezzos">€/L</span></div></div>
+      <div class="field"><label for="ca_prezzo" id="ca_prezzol">Fuel price</label><div class="inp"><input id="ca_prezzo" type="number" inputmode="decimal" value="1.92" step="0.01" min="0"><span class="suf" id="ca_prezzos">€/L</span></div></div>
     </div>
     <div class="row2">
       <div class="field"><label for="ca_ass">Car insurance (RC auto)</label><div class="inp"><input id="ca_ass" type="number" inputmode="decimal" value="550" step="10" min="0"><span class="suf">€/year</span></div></div>
@@ -51,7 +51,7 @@ alt: costo-auto-anno
   <p>The biggest savings are on insurance, by comparing quotes every year, and on fuel, by choosing the cheapest stations and driving smoothly. Regular servicing avoids expensive breakdowns and keeps resale value higher.</p>
 </article>
 <script>
-const CA={b:['Average consumption','L/100 km','Petrol price','€/L',6.5,1.95],d:['Average consumption','L/100 km','Diesel price','€/L',5.5,2.20],g:['Average consumption','L/100 km','LPG price','€/L',8,0.80],e:['Average consumption','kWh/100 km','Average charging price','€/kWh',16,0.45]};
+const CA={b:['Average consumption','L/100 km','Petrol price','€/L',6.5,1.92],d:['Average consumption','L/100 km','Diesel price','€/L',5.5,2.20],g:['Average consumption','L/100 km','LPG price','€/L',8,0.80],e:['Average consumption','kWh/100 km','Average charging price','€/kWh',16,0.45]};
 let caAlim='b';
 $('ca_alim').addEventListener('change',()=>{caAlim=$('ca_alim').value;const c=CA[caAlim];$('ca_consl').textContent=c[0];$('ca_conss').textContent=c[1];$('ca_prezzol').textContent=c[2];$('ca_prezzos').textContent=c[3];$('ca_cons').value=c[4];$('ca_prezzo').value=c[5];
   if(caAlim==='e'){$('ca_bollo').value=0;$('ca_man').value=200}calcCA()});

@@ -5,7 +5,7 @@ desc: Calcola il costo reale della tua auto all'anno, al mese e al chilometro: c
 card: Carburante, assicurazione, bollo, manutenzione e svalutazione.
 icon: 📊
 cat: Auto
-updated: 2026-11-22
+updated: 2026-11-30
 order: 12
 new: si
 -->
@@ -17,7 +17,7 @@ new: si
     </div>
     <div class="row2">
       <div class="field"><label for="ca_cons" id="ca_consl">Consumo medio</label><div class="inp"><input id="ca_cons" type="number" inputmode="decimal" value="6.5" step="0.1" min="0"><span class="suf" id="ca_conss">L/100 km</span></div></div>
-      <div class="field"><label for="ca_prezzo" id="ca_prezzol">Prezzo carburante</label><div class="inp"><input id="ca_prezzo" type="number" inputmode="decimal" value="1.95" step="0.01" min="0"><span class="suf" id="ca_prezzos">€/L</span></div></div>
+      <div class="field"><label for="ca_prezzo" id="ca_prezzol">Prezzo carburante</label><div class="inp"><input id="ca_prezzo" type="number" inputmode="decimal" value="1.92" step="0.01" min="0"><span class="suf" id="ca_prezzos">€/L</span></div></div>
     </div>
     <div class="row2">
       <div class="field"><label for="ca_ass">Assicurazione RC auto</label><div class="inp"><input id="ca_ass" type="number" inputmode="decimal" value="550" step="10" min="0"><span class="suf">€/anno</span></div></div>
@@ -50,7 +50,7 @@ new: si
   <p>Le voci su cui si risparmia di più sono l'assicurazione, confrontando ogni anno i preventivi, e il carburante, scegliendo i distributori più economici e una guida fluida. Una manutenzione regolare evita guasti costosi e mantiene più alto il valore di rivendita.</p>
 </article>
 <script>
-const CA={b:['Consumo medio','L/100 km','Prezzo benzina','€/L',6.5,1.95],d:['Consumo medio','L/100 km','Prezzo gasolio','€/L',5.5,2.20],g:['Consumo medio','L/100 km','Prezzo GPL','€/L',8,0.80],e:['Consumo medio','kWh/100 km','Prezzo ricarica medio','€/kWh',16,0.45]};
+const CA={b:['Consumo medio','L/100 km','Prezzo benzina','€/L',6.5,1.92],d:['Consumo medio','L/100 km','Prezzo gasolio','€/L',5.5,2.20],g:['Consumo medio','L/100 km','Prezzo GPL','€/L',8,0.80],e:['Consumo medio','kWh/100 km','Prezzo ricarica medio','€/kWh',16,0.45]};
 let caAlim='b';
 $('ca_alim').addEventListener('change',()=>{caAlim=$('ca_alim').value;const c=CA[caAlim];$('ca_consl').textContent=c[0];$('ca_conss').textContent=c[1];$('ca_prezzol').textContent=c[2];$('ca_prezzos').textContent=c[3];$('ca_cons').value=c[4];$('ca_prezzo').value=c[5];
   if(caAlim==='e'){$('ca_bollo').value=0;$('ca_man').value=200}calcCA()});
