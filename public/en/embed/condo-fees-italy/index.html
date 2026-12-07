@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Condo fees by millesimi – Vuoi sapere quanto costa?</title><meta name="robots" content="noindex">
+<link rel="canonical" href="https://vuoisaperequantocosta.it/en/condo-fees-italy/"><base target="_blank">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"></head>
+<body class="embed"><div class="embed-wrap">
+<div class="embed-head"><span class="ic">🏢</span><b>Condo fees by millesimi</b></div>
+<div class="layout">
+  <div class="panel">
+    <div class="row2">
+      <div class="field"><label for="sc_gen">Building's general yearly costs <span class="hint">(table A)</span></label><div class="inp"><input id="sc_gen" type="number" inputmode="decimal" value="12000" min="0" step="100"><span class="suf">€</span></div></div>
+      <div class="field"><label for="sc_mgen">Your ownership thousandths</label><div class="inp"><input id="sc_mgen" type="number" inputmode="decimal" value="85" min="0" max="1000" step="0.01"><span class="suf">‰</span></div></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="sc_asc">Yearly stairs and lift costs <span class="hint">(table B)</span></label><div class="inp"><input id="sc_asc" type="number" inputmode="decimal" value="3000" min="0" step="100"><span class="suf">€</span></div></div>
+      <div class="field"><label for="sc_masc">Your stairs and lift thousandths</label><div class="inp"><input id="sc_masc" type="number" inputmode="decimal" value="110" min="0" max="1000" step="0.01"><span class="suf">‰</span></div></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="sc_alt">Other cost with its own table <span class="hint">(e.g. heating)</span></label><div class="inp"><input id="sc_alt" type="number" inputmode="decimal" value="0" min="0" step="100"><span class="suf">€</span></div></div>
+      <div class="field"><label for="sc_malt">Your thousandths in that table</label><div class="inp"><input id="sc_malt" type="number" inputmode="decimal" value="0" min="0" max="1000" step="0.01"><span class="suf">‰</span></div></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="sc_pers">Costs charged only to you <span class="hint">(e.g. water use, mail)</span></label><div class="inp"><input id="sc_pers" type="number" inputmode="decimal" value="0" min="0" step="10"><span class="suf">€</span></div></div>
+      <div class="field"><label for="sc_rate">Instalments per year</label><div class="inp"><select id="sc_rate"><option value="1">1 (single)</option><option value="2">2 (half-yearly)</option><option value="3">3</option><option value="4" selected>4 (quarterly)</option><option value="6">6 (every two months)</option><option value="12">12 (monthly)</option></select></div></div>
+    </div>
+    <p class="note">You will find the costs and the thousandths in the budget and in the millesimi tables the building manager (amministratore) sends before the owners' meeting. If there is no separate stairs and lift table, enter your ownership thousandths again.</p>
+  </div>
+  <div class="panel result">
+    <div class="lbl">Your yearly condo fees</div>
+    <div class="big" id="sc_tot">–</div>
+    <div class="range" id="sc_mese">–</div>
+    <div class="lines">
+      <div class="ln"><span>General costs share</span><b id="sc_qgen">–</b></div>
+      <div class="ln"><span>Stairs and lift share</span><b id="sc_qasc">–</b></div>
+      <div class="ln"><span>Other table share</span><b id="sc_qalt">–</b></div>
+      <div class="ln"><span>Costs charged only to you</span><b id="sc_qpers">–</b></div>
+      <div class="ln"><span id="sc_ratel">Amount of each instalment</span><b id="sc_qrata">–</b></div>
+      <div class="ln"><span>Share of the total common costs</span><b id="sc_perc">–</b></div>
+    </div>
+    <p class="note" id="sc_warn" style="display:none"></p>
+    <div style="margin-top:16px;font-weight:600">Learn more</div>
+    <div class="links" id="sc_links"></div>
+  </div>
+</div>
+<div class="ad">Advertising space</div>
+<article class="info">
+  <h2>How are condominium costs split in Italy?</h2>
+  <p>Under article 1123 of the Italian Civil Code, the costs of maintaining and using the common parts, of services in the common interest and of improvements approved by the majority are split in proportion to the value of each owner's property, unless otherwise agreed. Things that serve the owners to a different extent are split in proportion to the use each one can make of them. Your share is: total cost × your thousandths ÷ 1,000. For example, with €12,000 of general costs and 85 thousandths you pay 12,000 × 85 ÷ 1,000 = €1,020 a year.</p>
+  <h2>What are millesimi?</h2>
+  <p>Millesimi (thousandths) express the value of each flat compared with the whole building, taken as 1,000. They are listed in the millesimi tables attached to the building rules (regolamento di condominio), which are compulsory when there are more than ten owners (art. 1138 of the Civil Code). Besides the general ownership table there may be tables for stairs, lift, heating or other services used to a different extent.</p>
+  <h2>How are stairs and lift costs split?</h2>
+  <p>Under article 1124 of the Civil Code, stairs and lifts are maintained and replaced by the owners of the units they serve: half of the cost is split according to the value of each unit and the other half in proportion to the height of each floor above the ground. That is why people on the upper floors usually have more thousandths in the stairs and lift table, while a street-level shop with its own entrance often pays nothing.</p>
+  <h2>How is central heating split?</h2>
+  <p>With thermostatic valves and heat cost allocators, compulsory in buildings with central heating under Legislative Decree 102/2014, the cost is split into a fixed share, for heat losses and running the system, and a variable share based on the consumption read by each allocator. The fixed percentage is set by an engineer following the UNI 10200 standard. In the calculator you can enter the fixed share as the other table and your consumption share under the costs charged only to you.</p>
+  <h2>What happens if you do not pay condo fees?</h2>
+  <p>The building manager must take action to collect what is owed and can obtain an immediately enforceable payment order (decreto ingiuntivo). If the arrears have lasted six months, the manager can cut the defaulting owner off from common services that can be enjoyed separately (art. 63 of the implementing provisions of the Civil Code). Anyone buying a flat is jointly liable with the seller for the fees of the current year and the previous one: before the deed it is worth asking the manager for a statement of payments.</p>
+  <h2>Are condo fees tax deductible?</h2>
+  <p>Ordinary running costs are not deductible. Costs for works on the common parts that qualify for the Italian building bonuses, such as renovation and energy efficiency, are deductible for each owner's share based on their thousandths: the building manager tells each owner their share. The percentages change often: check the current rules on the <a href="https://www.agenziaentrate.gov.it/" target="_blank" rel="noopener">Agenzia delle Entrate</a> (Italian Revenue Agency) website.</p>
+</article>
+<p class="embed-credit">Free calculator by <a href="https://vuoisaperequantocosta.it/en/condo-fees-italy/">VuoiSapereQuantoCosta.it</a></p>
+</div><script>
+const $=id=>document.getElementById(id);
+const LANG=(document.documentElement.lang||'it').slice(0,2),LOC=LANG==='en'?'en-IE':'it-IT';
+const eur=v=>isFinite(v)?v.toLocaleString(LOC,{style:'currency',currency:'EUR'}):'–';
+const eur0=v=>isFinite(v)?v.toLocaleString(LOC,{style:'currency',currency:'EUR',maximumFractionDigits:0}):'–';
+const num=(v,d=2)=>isFinite(v)?v.toLocaleString(LOC,{maximumFractionDigits:d,minimumFractionDigits:0}):'–';
+const val=id=>{const x=parseFloat(String($(id).value).replace(',','.'));return isNaN(x)?0:x};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const on=(ids,fn)=>ids.forEach(i=>{const e=$(i);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn)}});
+const qs=s=>encodeURIComponent(s.trim().replace(/\s+/g,' '));
+function parsePrices(txt){return String(txt).split(/[\s;]+/).map(s=>{s=s.replace(/[€$£]/g,'');return LANG==='en'?s.replace(/,/g,''):s.replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.')}).map(parseFloat).filter(x=>isFinite(x)&&x>0)}
+function priceStats(arr){
+  if(!arr.length)return null;
+  const s=[...arr].sort((a,b)=>a-b),med=a=>a.length%2?a[(a.length-1)/2]:(a[a.length/2-1]+a[a.length/2])/2;
+  const m0=med(s),clean=s.filter(x=>x>=m0*0.5&&x<=m0*2),m=med(clean),avg=clean.reduce((t,x)=>t+x,0)/clean.length;
+  return {n:s.length,used:clean.length,min:clean[0],max:clean[clean.length-1],avg,med:m,fast:m*0.85};
+}
+function lk(L){return L.map(([u,t,s])=>`<a href="${u}" target="_blank" rel="noopener nofollow" style="border:1px solid var(--line)"><span>${t}<small>${esc(s)}</small></span><span class="arr">↗</span></a>`).join('')}
+
+const T={mese:a=>'about '+a+' a month',rata:n=>n===1?'Amount of the single instalment':'Amount of each of the '+n+' instalments',
+  warn:'Careful: the thousandths of one table cannot be more than 1,000. Check the values you entered.'};
+function calcSC(){
+  const mg=val('sc_mgen'),ma=val('sc_masc'),mo=val('sc_malt');
+  const qg=val('sc_gen')*mg/1000,qa=val('sc_asc')*ma/1000,qo=val('sc_alt')*mo/1000,qp=val('sc_pers');
+  const tot=qg+qa+qo+qp,n=+$('sc_rate').value,comuni=val('sc_gen')+val('sc_asc')+val('sc_alt');
+  $('sc_tot').textContent=eur(tot);$('sc_mese').textContent=T.mese(eur(tot/12));
+  $('sc_qgen').textContent=eur(qg);$('sc_qasc').textContent=eur(qa);$('sc_qalt').textContent=eur(qo);$('sc_qpers').textContent=eur(qp);
+  $('sc_ratel').textContent=T.rata(n);$('sc_qrata').textContent=eur(tot/n);
+  $('sc_perc').textContent=comuni>0?num((qg+qa+qo)/comuni*100,2)+' %':'–';
+  const bad=[mg,ma,mo].some(x=>x>1000);$('sc_warn').style.display=bad?'':'none';$('sc_warn').textContent=bad?T.warn:'';
+}
+$('sc_links').innerHTML=lk([['https://www.brocardi.it/codice-civile/libro-terzo/titolo-vii/capo-ii/art1123.html','Art. 1123 Civil Code','How costs are split (in Italian)'],
+  ['https://www.brocardi.it/codice-civile/libro-terzo/titolo-vii/capo-ii/art1124.html','Art. 1124 Civil Code','Stairs and lifts (in Italian)'],
+  ['https://www.agenziaentrate.gov.it/','Agenzia delle Entrate','Bonuses for works on common parts'],
+  ['/en/imu-property-tax/','IMU property tax','The other fixed cost of a home']]);
+on(['sc_gen','sc_mgen','sc_asc','sc_masc','sc_alt','sc_malt','sc_pers','sc_rate'],calcSC);calcSC();
+</script>
+<script>(function(){function s(){try{parent.postMessage({vsqcH:document.documentElement.scrollHeight},"*")}catch(e){}}s();if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);addEventListener("load",s)})();</script>
+</body></html>

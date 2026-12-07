@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spese condominiali per millesimi – Vuoi sapere quanto costa?</title><meta name="robots" content="noindex">
+<link rel="canonical" href="https://vuoisaperequantocosta.it/spese-condominiali/"><base target="_blank">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"></head>
+<body class="embed"><div class="embed-wrap">
+<div class="embed-head"><span class="ic">🏢</span><b>Spese condominiali per millesimi</b></div>
+<div class="layout">
+  <div class="panel">
+    <div class="row2">
+      <div class="field"><label for="sc_gen">Spese generali annue dell'edificio <span class="hint">(tabella A)</span></label><div class="inp"><input id="sc_gen" type="number" inputmode="decimal" value="12000" min="0" step="100"><span class="suf">€</span></div></div>
+      <div class="field"><label for="sc_mgen">I tuoi millesimi di proprietà</label><div class="inp"><input id="sc_mgen" type="number" inputmode="decimal" value="85" min="0" max="1000" step="0.01"><span class="suf">‰</span></div></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="sc_asc">Spese annue di scale e ascensore <span class="hint">(tabella B)</span></label><div class="inp"><input id="sc_asc" type="number" inputmode="decimal" value="3000" min="0" step="100"><span class="suf">€</span></div></div>
+      <div class="field"><label for="sc_masc">I tuoi millesimi scale e ascensore</label><div class="inp"><input id="sc_masc" type="number" inputmode="decimal" value="110" min="0" max="1000" step="0.01"><span class="suf">‰</span></div></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="sc_alt">Altra spesa con tabella dedicata <span class="hint">(es. riscaldamento)</span></label><div class="inp"><input id="sc_alt" type="number" inputmode="decimal" value="0" min="0" step="100"><span class="suf">€</span></div></div>
+      <div class="field"><label for="sc_malt">I tuoi millesimi di quella tabella</label><div class="inp"><input id="sc_malt" type="number" inputmode="decimal" value="0" min="0" max="1000" step="0.01"><span class="suf">‰</span></div></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="sc_pers">Spese solo tue <span class="hint">(es. consumo acqua, posta)</span></label><div class="inp"><input id="sc_pers" type="number" inputmode="decimal" value="0" min="0" step="10"><span class="suf">€</span></div></div>
+      <div class="field"><label for="sc_rate">Rate all'anno</label><div class="inp"><select id="sc_rate"><option value="1">1 (unica)</option><option value="2">2 (semestrali)</option><option value="3">3</option><option value="4" selected>4 (trimestrali)</option><option value="6">6 (bimestrali)</option><option value="12">12 (mensili)</option></select></div></div>
+    </div>
+    <p class="note">Spese e millesimi li trovi nel bilancio preventivo e nelle tabelle millesimali che l'amministratore invia prima dell'assemblea. Se non hai una tabella scale e ascensore, metti gli stessi millesimi di proprietà.</p>
+  </div>
+  <div class="panel result">
+    <div class="lbl">La tua quota annua di condominio</div>
+    <div class="big" id="sc_tot">–</div>
+    <div class="range" id="sc_mese">–</div>
+    <div class="lines">
+      <div class="ln"><span>Quota spese generali</span><b id="sc_qgen">–</b></div>
+      <div class="ln"><span>Quota scale e ascensore</span><b id="sc_qasc">–</b></div>
+      <div class="ln"><span>Quota altra tabella</span><b id="sc_qalt">–</b></div>
+      <div class="ln"><span>Spese solo tue</span><b id="sc_qpers">–</b></div>
+      <div class="ln"><span id="sc_ratel">Importo di ogni rata</span><b id="sc_qrata">–</b></div>
+      <div class="ln"><span>Peso sul totale delle spese comuni</span><b id="sc_perc">–</b></div>
+    </div>
+    <p class="note" id="sc_warn" style="display:none"></p>
+    <div style="margin-top:16px;font-weight:600">Approfondisci</div>
+    <div class="links" id="sc_links"></div>
+  </div>
+</div>
+<div class="ad">Spazio pubblicitario</div>
+<article class="info">
+  <h2>Come si dividono le spese condominiali?</h2>
+  <p>Per l'articolo 1123 del codice civile le spese per la conservazione e il godimento delle parti comuni, per i servizi nell'interesse comune e per le innovazioni decise dalla maggioranza si dividono in proporzione al valore della proprietà di ciascuno, salvo un accordo diverso. Le cose destinate a servire i condòmini in misura diversa si dividono in proporzione all'uso che ciascuno può farne. La quota si calcola così: spesa totale × i tuoi millesimi ÷ 1.000. Ad esempio con 12.000 € di spese generali e 85 millesimi paghi 12.000 × 85 ÷ 1.000 = 1.020 € all'anno.</p>
+  <h2>Cosa sono i millesimi?</h2>
+  <p>I millesimi esprimono il valore di ogni appartamento rispetto all'intero edificio, fatto 1.000. Sono riportati nelle tabelle millesimali allegate al regolamento di condominio, che è obbligatorio quando i condòmini sono più di dieci (art. 1138 c.c.). Oltre alla tabella generale di proprietà ci possono essere tabelle per scale, ascensore, riscaldamento o altri servizi usati in modo diverso.</p>
+  <h2>Come si dividono le spese di scale e ascensore?</h2>
+  <p>Per l'articolo 1124 del codice civile scale e ascensori sono mantenuti e sostituiti dai proprietari delle unità a cui servono: la spesa si divide per metà in base al valore delle singole unità e per l'altra metà in proporzione all'altezza di ciascun piano dal suolo. Per questo chi abita ai piani alti ha di solito più millesimi nella tabella scale e ascensore, mentre chi ha un negozio a piano strada con ingresso proprio spesso non partecipa.</p>
+  <h2>Come si dividono le spese del riscaldamento centralizzato?</h2>
+  <p>Con le valvole termostatiche e i contabilizzatori di calore, obbligatori nei condomini con riscaldamento centralizzato secondo il decreto legislativo 102/2014, la spesa si divide in una quota fissa, per le dispersioni e la gestione dell'impianto, e una quota variabile in base ai consumi letti da ciascun contabilizzatore. La percentuale fissa è indicata dal tecnico secondo la norma UNI 10200. Nel calcolatore puoi inserire la quota fissa come altra tabella e la tua quota consumi tra le spese solo tue.</p>
+  <h2>Cosa succede se non si pagano le spese condominiali?</h2>
+  <p>L'amministratore deve agire per riscuotere le somme dovute e può ottenere un decreto ingiuntivo immediatamente esecutivo. Se il ritardo dura da un semestre, può sospendere il condòmino moroso dai servizi comuni che si possono godere separatamente (art. 63 delle disposizioni di attuazione del codice civile). Chi compra un appartamento risponde insieme al venditore delle spese dell'anno in corso e di quello precedente: prima del rogito conviene chiedere all'amministratore una dichiarazione sui pagamenti.</p>
+  <h2>Le spese condominiali si possono detrarre?</h2>
+  <p>Le spese ordinarie di gestione non sono detraibili. Sono invece detraibili, per la parte che spetta a ogni condòmino in base ai millesimi, le spese per lavori sulle parti comuni che danno diritto ai bonus edilizi, come ristrutturazione ed efficienza energetica: l'amministratore comunica la quota di ciascuno. Le percentuali cambiano spesso: verifica le regole aggiornate sul sito dell'<a href="https://www.agenziaentrate.gov.it/" target="_blank" rel="noopener">Agenzia delle Entrate</a>.</p>
+</article>
+<p class="embed-credit">Calcolatore gratuito di <a href="https://vuoisaperequantocosta.it/spese-condominiali/">VuoiSapereQuantoCosta.it</a></p>
+</div><script>
+const $=id=>document.getElementById(id);
+const LANG=(document.documentElement.lang||'it').slice(0,2),LOC=LANG==='en'?'en-IE':'it-IT';
+const eur=v=>isFinite(v)?v.toLocaleString(LOC,{style:'currency',currency:'EUR'}):'–';
+const eur0=v=>isFinite(v)?v.toLocaleString(LOC,{style:'currency',currency:'EUR',maximumFractionDigits:0}):'–';
+const num=(v,d=2)=>isFinite(v)?v.toLocaleString(LOC,{maximumFractionDigits:d,minimumFractionDigits:0}):'–';
+const val=id=>{const x=parseFloat(String($(id).value).replace(',','.'));return isNaN(x)?0:x};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const on=(ids,fn)=>ids.forEach(i=>{const e=$(i);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn)}});
+const qs=s=>encodeURIComponent(s.trim().replace(/\s+/g,' '));
+function parsePrices(txt){return String(txt).split(/[\s;]+/).map(s=>{s=s.replace(/[€$£]/g,'');return LANG==='en'?s.replace(/,/g,''):s.replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.')}).map(parseFloat).filter(x=>isFinite(x)&&x>0)}
+function priceStats(arr){
+  if(!arr.length)return null;
+  const s=[...arr].sort((a,b)=>a-b),med=a=>a.length%2?a[(a.length-1)/2]:(a[a.length/2-1]+a[a.length/2])/2;
+  const m0=med(s),clean=s.filter(x=>x>=m0*0.5&&x<=m0*2),m=med(clean),avg=clean.reduce((t,x)=>t+x,0)/clean.length;
+  return {n:s.length,used:clean.length,min:clean[0],max:clean[clean.length-1],avg,med:m,fast:m*0.85};
+}
+function lk(L){return L.map(([u,t,s])=>`<a href="${u}" target="_blank" rel="noopener nofollow" style="border:1px solid var(--line)"><span>${t}<small>${esc(s)}</small></span><span class="arr">↗</span></a>`).join('')}
+
+const T={mese:a=>'circa '+a+' al mese',rata:n=>n===1?'Importo della rata unica':'Importo di ognuna delle '+n+' rate',
+  warn:'Attenzione: i millesimi di una tabella non possono superare 1.000. Controlla i valori inseriti.'};
+function calcSC(){
+  const mg=val('sc_mgen'),ma=val('sc_masc'),mo=val('sc_malt');
+  const qg=val('sc_gen')*mg/1000,qa=val('sc_asc')*ma/1000,qo=val('sc_alt')*mo/1000,qp=val('sc_pers');
+  const tot=qg+qa+qo+qp,n=+$('sc_rate').value,comuni=val('sc_gen')+val('sc_asc')+val('sc_alt');
+  $('sc_tot').textContent=eur(tot);$('sc_mese').textContent=T.mese(eur(tot/12));
+  $('sc_qgen').textContent=eur(qg);$('sc_qasc').textContent=eur(qa);$('sc_qalt').textContent=eur(qo);$('sc_qpers').textContent=eur(qp);
+  $('sc_ratel').textContent=T.rata(n);$('sc_qrata').textContent=eur(tot/n);
+  $('sc_perc').textContent=comuni>0?num((qg+qa+qo)/comuni*100,2)+' %':'–';
+  const bad=[mg,ma,mo].some(x=>x>1000);$('sc_warn').style.display=bad?'':'none';$('sc_warn').textContent=bad?T.warn:'';
+}
+$('sc_links').innerHTML=lk([['https://www.brocardi.it/codice-civile/libro-terzo/titolo-vii/capo-ii/art1123.html','Art. 1123 c.c.','Ripartizione delle spese'],
+  ['https://www.brocardi.it/codice-civile/libro-terzo/titolo-vii/capo-ii/art1124.html','Art. 1124 c.c.','Scale e ascensori'],
+  ['https://www.agenziaentrate.gov.it/','Agenzia delle Entrate','Bonus per i lavori sulle parti comuni'],
+  ['/imu/','Calcolo IMU','L\'altra spesa fissa della casa']]);
+on(['sc_gen','sc_mgen','sc_asc','sc_masc','sc_alt','sc_malt','sc_pers','sc_rate'],calcSC);calcSC();
+</script>
+<script>(function(){function s(){try{parent.postMessage({vsqcH:document.documentElement.scrollHeight},"*")}catch(e){}}s();if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);addEventListener("load",s)})();</script>
+</body></html>
